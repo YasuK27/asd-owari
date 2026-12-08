@@ -1,0 +1,24 @@
+---
+title: "スイッチ 更新履歴"
+category: "components"
+slug: "switch"
+document_type: "changelog"
+source_url: "https://design.digital.go.jp/dads/components/switch/changelog/"
+language: "ja"
+---
+
+# スイッチ （ 更新履歴 ）
+
+[コンポーネント：スイッチ（概要）へ戻る](index.md)
+
+## Rev 002
+
+2026年11月27日
+
+- 「概要」の「注意が必要なケース」に「原則としてスイッチを無効化しない」を追加
+
+## Rev 001
+
+2026年9月9日
+
+- 初版公開

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="公的統計と自治体の計画から犬山市の変化を読み解き、これからの暮らしを支える政策を考える調査サイト。">
+  <meta name="theme-color" content="#102951">
+  <title>犬山のこれから</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./towns/fuso.js"></script>
+  <script defer src="./towns/konan.js"></script>
+  <script defer src="./towns/nisshin.js"></script>
+  <script defer src="./towns/kanie.js"></script>
+  <script defer src="./towns/tokai.js"></script>
+  <script defer src="./towns/chita.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><span id="brand-name">犬山のこれから</span><small id="brand-description">犬山市の統計と政策研究</small></span>
+      </a>
+      <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span>メニュー
+      </button>
+      <nav id="site-nav" aria-label="メインナビゲーション">
+        <a href="#top" aria-current="location">概要</a>
+        <a href="#statistics">統計データ</a>
+        <a href="#comparison">近隣比較</a>
+        <a href="#policy">課題と政策案</a>
+        <a href="#sources">出典・資料</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-label">愛知県犬山市の調査サイト</p>
+          <h1 id="hero-title">犬山のこれから</h1>
+          <p class="hero-lead">人口が減るなかで、どう暮らしを支えていくか。<br class="desktop-break">公的な統計と計画から、犬山の課題と政策を考えます。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#statistics">統計データを見る</a>
+            <a class="button on-dark" href="#policy">課題と政策案を読む</a>
+          </div>
+        </div>
+        <div id="hero-visual"></div>
+        <template id="inuyama-photo"><figure class="hero-image">
+          <div class="hero-landscape" aria-hidden="true"></div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Inuyama_Castle_and_mountains_beside_Kiso_river_from_Inuyama_Head_Works.jpg" alt="ライン大橋から望む犬山城と木曽川沿いの山々" width="1500" height="844" decoding="async" referrerpolicy="no-referrer">
+          <figcaption><a href="https://commons.wikimedia.org/wiki/File:Inuyama_Castle_and_mountains_beside_Kiso_river_from_Inuyama_Head_Works.jpg">犬山城と木曽川　写真 KKPCW・CC BY-SA 4.0</a></figcaption>
+        </figure></template>
+      </div>
+    </section>
+    <div class="container">
+      <section class="overview" aria-label="犬山の主な指標">
+        <article class="metric">
+          <p class="metric-label"><span class="metric-icon people-icon" aria-hidden="true"></span>国勢調査人口</p>
+          <p class="metric-value">69,953<span>人</span></p>
+          <p class="metric-context">2025年10月1日 · 2020年比 4.3％減</p>
+          <a href="#statistics" data-dataset="population">人口の推移と出典</a>
+        </article>
+        <article class="metric">
+          <p class="metric-label"><span class="metric-icon age-icon" aria-hidden="true"></span>65歳以上の割合</p>
+          <p class="metric-value">29.9<span>％</span></p>
+          <p class="metric-context">2025年国勢調査 · 不詳補完値</p>
+          <a href="#statistics" data-dataset="age">年齢構成と出典</a>
+        </article>
+        <article class="metric">
+          <p class="metric-label"><span class="metric-icon finance-icon" aria-hidden="true"></span>経常収支比率</p>
+          <p class="metric-value">98.6<span>％</span></p>
+          <p class="metric-context">2025年度決算 · 前年度比 3.3ポイント増</p>
+          <a href="#statistics" data-dataset="finance">財政の推移と出典</a>
+        </article>
+      </section>
+      <section id="statistics" class="section" aria-labelledby="statistics-title">
+        <div class="section-heading">
+          <h2 id="statistics-title">データで見る犬山市</h2>
+          <p>テーマごとに、犬山市の長期的な変化と直近の動きを確認できます。</p>
+        </div>
+        <div class="data-layout">
+          <article class="chart-card panel" aria-labelledby="chart-title">
+            <div class="chart-controls">
+              <label for="dataset-select">指標を選ぶ</label>
+              <div class="select-wrap"><select id="dataset-select" aria-controls="chart-content"></select></div>
+            </div>
+            <div id="chart-content"></div>
+            <p id="chart-status" class="sr-only" role="status"></p>
+            <noscript><p>グラフと数値表を表示するにはJavaScriptが必要です。</p><p><a href="https://www.city.inuyama.aichi.jp/shisei/toukei/1001280.html">犬山市の統計</a>および<a href="https://www.pref.aichi.jp/soshiki/toukei/kokucho2025.html">愛知県の国勢調査</a>で原資料を参照できます。</p></noscript>
+          </article>
+          <aside class="insight-panel" aria-labelledby="insight-heading">
+            <h3 id="insight-heading">数字から見えること</h3>
+            <div id="chart-insight"></div>
+            <div class="insight-bottom"><a href="#policy" id="insight-link">関連する課題と政策案</a></div>
+          </aside>
+        </div>
+      </section>
+    </div>
+    <section id="comparison" class="section band" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="comparison-title">近隣自治体との比較</h2>
+          <p id="comparison-description">犬山市と境を接する愛知・岐阜の8市町を、同じ国勢調査で比べます。</p>
+        </div>
+        <div class="panel comparison-panel">
+          <div class="comparison-header">
+            <div>
+              <h3>国勢調査人口の5年間の変化</h3>
+              <p class="muted">2020年・2025年の各10月1日</p>
+            </div>
+            <div class="filter-group" id="peer-filter" role="group" aria-label="比較する都道府県">
+              <button type="button" data-filter="all" aria-pressed="true">全市町</button>
+              <button type="button" data-filter="愛知県" aria-pressed="false">愛知県</button>
+              <button type="button" data-filter="岐阜県" aria-pressed="false">岐阜県</button>
+            </div>
+          </div>
+          <p id="peer-status" class="sr-only" role="status"></p>
+          <div id="peer-content"></div>
+          <p class="figure-note">増減率は2020年人口を分母として計算し、小さい順に掲載。原則小数第2位まで表示し、0.005％未満の変化は小数第3位まで示します。絞り込みでも犬山市を表示します。</p>
+          <p class="source-links" id="peer-sources"><span>出典</span>
+            <a href="https://www.pref.aichi.jp/soshiki/toukei/kokucho2025.html">愛知県・2025年人口等基本集計</a>
+            <a href="https://www.pref.gifu.lg.jp/page/10234.html">岐阜県・2025年人口等基本集計</a>
+            <a href="https://www.e-stat.go.jp/dbview?sid=0004065881">e-Stat・2025年市町村別人口</a>
+            <a href="https://www.pref.gifu.lg.jp/uploaded/attachment/347383.pdf#page=56">岐阜県・2020年人口（PDF）</a>
+            <a href="https://www.city.inuyama.aichi.jp/shisei/shokai/1001197.html">犬山市のすがた（隣接市町）</a>
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <section id="policy" class="section" aria-labelledby="policy-title">
+        <div class="section-heading">
+          <h2 id="policy-title">課題と政策案</h2>
+          <p>自治体が公表した課題を起点に、着手できる施策と、効果を確かめる指標を整理しました。</p>
+        </div>
+        <div class="notice" id="policy-notice">
+          <strong>先に確かめたいこと</strong>
+          <p>まず、バス再編後に通院・買い物の移動が改善したかを地区別に測ります。その結果と施設の更新費を使い、市内の施設配置や近隣市町との共同利用を検討します。以下はこのサイトの政策案です。</p>
+        </div>
+        <div id="policy-content" class="policy-grid"></div>
+      </section>
+      <section id="sources" class="section" aria-labelledby="sources-title">
+        <div class="section-heading">
+          <h2 id="sources-title">出典・資料</h2>
+          <p>市町・県・国の原資料を、分野や資料名から探せます。</p>
+        </div>
+        <div class="panel sources-panel">
+          <form id="source-form" role="search" aria-label="出典・資料を検索">
+            <div class="search-field">
+              <label for="source-search">資料名やキーワード</label>
+              <input id="source-search" type="search" placeholder="例：人口、バス、愛知県">
+            </div>
+            <div>
+              <label for="source-filter">分野</label>
+              <div class="select-wrap"><select id="source-filter"><option value="">すべての分野</option></select></div>
+            </div>
+          </form>
+          <p id="source-status" class="muted" role="status"></p>
+          <ul id="source-list" class="resource-list"></ul>
+          <details class="disclosure methodology">
+            <summary>集計方法とデータの扱い</summary>
+            <div>
+              <p><strong>人口</strong>　国勢調査、住民基本台帳、県の推計人口は調査対象や基準日が異なります。将来推計と自治体の目標シナリオは、策定時の前提に基づきます。</p>
+              <p><strong>期間</strong>　暦年と年度はグラフ・表の見出しで区別します。金額の年度比較は物価調整前です。比率の差はポイントで表します。</p>
+              <p><strong>原資料</strong>　グラフの直下に出典を掲載しています。数値表とCSVは同じ値を使用し、出典の確認日を2026年12月8日としています。</p>
+              <p><strong>継続調査</strong>　人口の年齢別転出入、観光消費の地区別分布、生活施設への所要時間などは、政策案の検証に必要な追加項目として掲載しています。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong id="footer-name">犬山のこれから</strong><p id="footer-description">犬山市についての独立した調査サイトです。</p></div>
+      <a href="#top">ページの先頭へ</a>
+    </div>
+  </footer>
+  <button class="town-switch" type="button" aria-haspopup="dialog" aria-controls="town-drawer" aria-expanded="false" hidden>
+    <span class="menu-icon" aria-hidden="true"></span>市町村を切り替える
+  </button>
+  <dialog id="town-drawer" aria-labelledby="town-drawer-title">
+    <div class="drawer-head">
+      <h2 id="town-drawer-title">市町村を切り替える</h2>
+      <button type="button" class="drawer-close" autofocus>閉じる</button>
+    </div>
+    <nav aria-label="市町村の一覧"><ul id="town-list"></ul></nav>
+  </dialog>
+</body>
+</html>

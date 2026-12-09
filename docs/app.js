@@ -136,6 +136,7 @@ function showPlot(dataset, host, detail) {
   const isBar = dataset.kind === "bar";
   const slot = span / dataset.labels.length;
   const y = (value) => top + (max - value) * (bottom - top) / (max - min);
+  const barOrigin = y(Math.max(min, Math.min(0, max)));
   const x = (index) => isBar ? left + (index + .5) * slot : left + 9 + index * (span - 18) / (dataset.labels.length - 1);
   const svg = svgNode("svg", {
     class: "plot", viewBox: "0 0 " + width + " " + height,
@@ -155,7 +156,7 @@ function showPlot(dataset, host, detail) {
   dataset.labels.forEach((label, index) => {
     const last = dataset.labels.length - 1;
     const shouldShow = isBar || index === last || (index % labelInterval === 0 && index <= last - labelInterval);
-    const axisLabel = isBar && labelSpacing < 46 ? String(label).replace(/[市町]$/u, "") : String(label);
+    const axisLabel = dataset.axisLabels?.[index] ?? (isBar && labelSpacing < 46 ? String(label).replace(/[市町]$/u, "") : String(label));
     if (shouldShow) svg.append(svgNode("text", {
       x: x(index), y: height - 6, "text-anchor": "middle",
     }, axisLabel));
@@ -184,9 +185,10 @@ function showPlot(dataset, host, detail) {
       point.append(svgNode("title", {}, label));
       if (isBar) {
         const barX = x(index) + (seriesIndex - (dataset.series.length - 1) / 2) * barWidth;
+        const end = y(value);
         point.append(svgNode("rect", {
-          class: "point", x: barX - barWidth / 2 + 2, y: y(value),
-          width: barWidth - 4, height: bottom - y(value), rx: 3, fill: color,
+          class: "point", x: barX - barWidth / 2 + 2, y: Math.min(barOrigin, end),
+          width: barWidth - 4, height: Math.max(1, Math.abs(end - barOrigin)), rx: 3, fill: color,
         }));
       } else {
         point.append(svgNode("circle", { cx: x(index), cy: y(value), r: 9, fill: "transparent" }));
@@ -225,12 +227,9 @@ function showPlot(dataset, host, detail) {
   host.replaceChildren(svg);
 }
 
-function renderDataset(dataset) {
-  selectedDataset = dataset;
-  datasetSelect.value = dataset.id;
-  chartObserver?.disconnect();
-  const title = element("h3", "chart-title", dataset.title);
-  title.id = "chart-title";
+function mountDatasetChart(dataset, content, titleId, headingTag = "h3") {
+  const title = element(headingTag, "chart-title", dataset.title);
+  title.id = titleId;
   const period = element("p", "chart-period", dataset.period);
   const legend = element("ul", "legend");
   dataset.series.forEach((series, index) => {
@@ -240,7 +239,8 @@ function renderDataset(dataset) {
     const pattern = linePattern(dataset, index);
     if (dataset.kind !== "bar" && pattern !== "none") marker.style.borderTopStyle = pattern.startsWith("2") ? "dotted" : "dashed";
     marker.setAttribute("aria-hidden", "true");
-    item.append(marker, series.name);
+    const position = dataset.kind === "bar" && dataset.series.length === 2 ? ["（左）", "（右）"][index] : "";
+    item.append(marker, series.name + position);
     legend.append(item);
   });
   const plot = element("div", "plot-host");
@@ -260,16 +260,24 @@ function renderDataset(dataset) {
   csvButton.addEventListener("click", () => downloadCsv(dataset));
   const tools = element("div", "chart-tools");
   tools.append(details, csvButton);
-  chartContent.replaceChildren(title, period, legend, plot, highlight, note, sourceLinks(dataset.refs), tools);
-  chartInsight.replaceChildren(element("p", "insight-value", dataset.callout), element("p", "", dataset.insight));
-  document.querySelector("#insight-link").href = "#" + dataset.policy;
+  content.replaceChildren(title, period, legend, plot, highlight, note, sourceLinks(dataset.refs), tools);
   showPlot(dataset, plot, highlight);
-  chartObserver = new ResizeObserver((entries) => {
+  const observer = new ResizeObserver((entries) => {
     if (!entries[0].contentRect.width) return;
     const expectedWidth = Math.round(entries[0].contentRect.width);
     if (Number(plot.firstElementChild?.viewBox.baseVal.width) !== expectedWidth) showPlot(dataset, plot, highlight);
   });
-  chartObserver.observe(plot);
+  observer.observe(plot);
+  return observer;
+}
+
+function renderDataset(dataset) {
+  selectedDataset = dataset;
+  datasetSelect.value = dataset.id;
+  chartObserver?.disconnect();
+  chartObserver = mountDatasetChart(dataset, chartContent, "chart-title");
+  chartInsight.replaceChildren(element("p", "insight-value", dataset.callout), element("p", "", dataset.insight));
+  document.querySelector("#insight-link").href = "#" + dataset.policy;
 }
 
 function initializeDatasets() {
@@ -353,37 +361,51 @@ function initializePeers() {
   renderPeers("all");
 }
 
+function renderPolicyCard(policy, headingLevel = 3) {
+  const card = element("article", "policy-card panel");
+  card.id = policy.id;
+  const heading = element("h" + headingLevel, "policy-card-title", policy.title);
+  const subheading = "h" + (headingLevel + 1);
+  heading.id = policy.id + "-title";
+  card.setAttribute("aria-labelledby", heading.id);
+  const details = element("details", "disclosure");
+  const extra = element("div");
+  extra.append(
+    element(subheading, "policy-card-label", "試行の進め方"),
+    element("p", "", policy.trial),
+    element(subheading, "policy-card-label", "効果を測る指標"),
+    element("p", "", policy.measure),
+    element(subheading, "policy-card-label", "検証時の留意点"),
+    element("p", "", policy.caveat)
+  );
+  details.append(element("summary", "", "試行方法と検証指標"), extra);
+  card.append(
+    element("span", "policy-tag", policy.category),
+    heading,
+    element(subheading, "policy-card-label", "公的資料から見える課題"),
+    element("p", "", policy.evidence),
+    element(subheading, "policy-card-label", "政策案"),
+    element("p", "", policy.action),
+    details,
+    sourceLinks(policy.refs)
+  );
+  return card;
+}
+
 function renderPolicies() {
-  const cards = profile.policies.map((policy) => {
-    const card = element("article", "policy-card panel");
-    card.id = policy.id;
-    const heading = element("h3", "", policy.title);
-    heading.id = policy.id + "-title";
-    card.setAttribute("aria-labelledby", heading.id);
-    const details = element("details", "disclosure");
-    const extra = element("div");
-    extra.append(
-      element("h4", "", "試行の進め方"),
-      element("p", "", policy.trial),
-      element("h4", "", "効果を測る指標"),
-      element("p", "", policy.measure),
-      element("h4", "", "検証時の留意点"),
-      element("p", "", policy.caveat)
-    );
-    details.append(element("summary", "", "試行方法と検証指標"), extra);
-    card.append(
-      element("span", "policy-tag", policy.category),
-      heading,
-      element("h4", "", "公的資料から見える課題"),
-      element("p", "", policy.evidence),
-      element("h4", "", "政策案"),
-      element("p", "", policy.action),
-      details,
-      sourceLinks(policy.refs)
-    );
-    return card;
+  const regularPolicies = profile.policies.filter((policy) => policy.topic !== "youth");
+  document.querySelector("#policy-content").replaceChildren(...regularPolicies.map((policy) => renderPolicyCard(policy)));
+  if (!inuyama) return;
+
+  const study = document.querySelector("#youth-retention");
+  study.hidden = false;
+  document.querySelector("#other-policy-title").hidden = false;
+  study.querySelectorAll("[data-study-chart]").forEach((host) => {
+    const dataset = profile.datasets.find(({ id }) => id === host.dataset.studyChart);
+    mountDatasetChart(dataset, host, "study-" + dataset.id + "-title", "h4");
   });
-  document.querySelector("#policy-content").replaceChildren(...cards);
+  const youthPolicies = profile.policies.filter((policy) => policy.topic === "youth");
+  document.querySelector("#youth-policy-content").replaceChildren(...youthPolicies.map((policy) => renderPolicyCard(policy, 5)));
 }
 
 function initializeSources() {
@@ -430,7 +452,7 @@ function initializeNavigation() {
   };
   const updateCurrent = () => {
     const hash = location.hash || "#top";
-    const section = document.getElementById(hash.slice(1))?.closest("section");
+    const section = document.getElementById(hash.slice(1))?.closest(".section");
     const current = links.find((link) => link.hash === hash)
       || links.find((link) => link.hash === "#" + section?.id)
       || links[0];

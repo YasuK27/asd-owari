@@ -8,6 +8,10 @@ const sources = {
   census: ["人口・世帯", "令和7年国勢調査 人口等基本集計", "愛知県", aichi + "/soshiki/toukei/kokucho2025.html", "2025年10月1日・人口と世帯の確定値"],
   censusTable: ["人口・世帯", "国勢調査 第2表 市区町村別人口・世帯数（PDF）", "愛知県", aichi + "/uploaded/attachment/635261.pdf#page=32", "2020年・2025年の比較。町村は次ページ"],
   censusAge: ["人口・世帯", "国勢調査 第4表 年齢3区分別人口（PDF）", "愛知県", aichi + "/uploaded/attachment/635261.pdf#page=40", "2025年・不詳補完値"],
+  youthCensus2015: ["人口・世帯", "2015年国勢調査 第4表 年齢5歳階級・男女別人口（PDF）", "愛知県", aichi + "/uploaded/attachment/418113.pdf#page=39", "2015年10月1日。犬山市の年齢5歳階級別人口"],
+  youthCensus2020: ["人口・世帯", "2020年国勢調査 第4表 年齢5歳階級・男女別人口（PDF）", "愛知県", aichi + "/uploaded/attachment/402564.pdf#page=39", "2020年10月1日。犬山市・江南市・小牧市の年齢5歳階級別人口"],
+  youthCensus2025: ["人口・世帯", "2025年国勢調査 第4表 年齢5歳階級・男女別人口（PDF）", "愛知県", aichi + "/uploaded/attachment/635261.pdf#page=39", "2025年10月1日。犬山市・江南市・小牧市の年齢5歳階級別人口"],
+  migrationByAge: ["人口・世帯", "住民基本台帳人口移動報告 参考表", "総務省統計局", "https://www.stat.go.jp/data/idou/sankouhyo.htm", "年齢10歳階級・男女・転入元と転出先の市区町村別結果"],
   history: ["人口・世帯", "第6次犬山市総合計画 序論（PDF）", "犬山市", cityPdf + "001/009/477/00_01_hyoushitojyoron.pdf#page=11", "1980〜2020年の国勢調査人口とまちづくりの主要課題"],
   movement: ["人口・世帯", "愛知県人口動向調査 年報一覧", "愛知県", aichi + "/site/aichitoukei/tokushu.html", "各年報の第2表・第3表。出生、死亡、転入、転出、その他増減"],
   movementLatest: ["人口・世帯", "2025年 人口動向調査結果", "愛知県", aichi + "/soshiki/toukei/0000077337.html", "2024年10月～2025年9月の人口動態。第3表は統計表・続き"],
@@ -39,10 +43,15 @@ const sources = {
   manufacturing2022: ["観光・産業・農業", "令和6年版統計資料 表47（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r6zentai_rev20250623.pdf#page=57", "2023年調査・2022年の製造品出荷額等"],
   manufacturing2023: ["観光・産業・農業", "令和7年版統計資料 表47（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r7zentai.pdf#page=57", "2024年調査・2023年の製造品出荷額等"],
   industryPlan: ["観光・産業・農業", "令和8年度施政方針", "犬山市", city + "/shisei/1009253/1009677/1012690.html", "中小企業の人手不足、DX、人材確保と定着"],
+  employmentStrategy: ["観光・産業・農業", "総合戦略 犬山市の就業構造（PDF）", "犬山市", cityPdf + "001/011/692/sogosennryaku20252030.pdf#page=7", "2020年国勢調査を用いた男女別就業構造、近隣への人口移動"],
+  employmentAgreement: ["観光・産業・農業", "2026年度 犬山市雇用対策協定に基づく事業計画（PDF）", "犬山市・愛知労働局", cityPdf + "001/007/491/r80729_keikaku.pdf", "求人・事業所情報の提供、就職相談、研修支援"],
   farm: ["観光・産業・農業", "2025年農林業センサス 確定値（PDF）", "愛知県", aichi + "/uploaded/attachment/625607.pdf#page=33", "表1 経営体数。PDF37ページに経営耕地、57ページに基幹的農業従事者"],
   farm2020: ["観光・産業・農業", "市の統計 事業所・産業（PDF）", "碧南市", "https://www.city.hekinan.lg.jp/material/files/group/3/2026hekinantoukei18.pdf#page=3", "2020年農林業センサスの県内市町村別数値を収録"],
   farmPlan: ["観光・産業・農業", "農業経営基盤強化の地域計画", "犬山市", city + "/jigyo/nouti/1011351.html", "担い手の減少、遊休農地、6地区の計画と目標地図"],
   housing: ["交通・住宅", "2026年3月 犬山市空家等対策計画（PDF）", "犬山市", cityPdf + "001/002/811/keikaku.pdf#page=14", "住宅・土地統計調査に基づく空き家数・率"],
+  commuting: ["交通・住宅", "2020年国勢調査 市町村別の通勤・通学先（PDF）", "愛知県", aichi + "/uploaded/attachment/459439.pdf#page=11", "常住する市区町村を基準とした通勤・通学先の内訳"],
+  komakiCommuting: ["交通・住宅", "小牧市 総合戦略策定に関する調査報告 昼間人口（PDF）", "小牧市", "https://www.city.komaki.aichi.jp/material/files/group/1/R61126_shidai_siryo_hokoku.pdf#page=25", "2020年国勢調査に基づく小牧市への流入元と人数"],
+  housingSupport: ["交通・住宅", "犬山市居住誘導区域定住促進奨励金", "犬山市", city + "/kurashi/sumai/1012739.html", "区域内に住宅を取得する子育て世帯への奨励金。対象と要件"],
   transit: ["交通・住宅", "犬山市地域公共交通計画", "犬山市", city + "/shisei/keikaku/1006600/1010697.html", "地域交通の課題、方針と事業"],
   bus: ["交通・住宅", "わん丸君バス 2025年度の運行実績（PDF）", "犬山市", cityPdf + "001/013/117/shiryou8-1-6.pdf#page=1", "2024・2025年度の乗車人数、運行日数、収支"],
   busReform: ["交通・住宅", "わん丸君バス 2026年12月 路線・ダイヤ改正", "犬山市", city + "/kurashi/bus/1013199.html", "扶桑高雄など7か所の停留所新設"],
@@ -60,6 +69,68 @@ const sources = {
   hazard: ["水道・環境・防災", "洪水・内水・土砂災害ハザードマップ", "犬山市", city + "/kurashi/1007140/1007145/1005791.html", "避難と土地利用の検討に使う災害想定"],
   agreement: ["水道・環境・防災", "各務原市・犬山市・江南市の災害時相互応援協定", "犬山市", city + "/kurashi/1007140/1007149/1008000.html", "2026年7月締結。避難者受け入れ、応急給水など"],
 };
+
+// 年齢階級は15〜19歳、20〜24歳、25〜29歳、30〜34歳、35〜39歳の順。
+const youthCensus = [
+  { year: 2015, men: [2020, 1825, 1864, 1960, 2527], women: [1825, 1571, 1574, 1789, 2388], ref: "youthCensus2015" },
+  { year: 2020, men: [1935, 2046, 1825, 1835, 1939], women: [1779, 1816, 1475, 1554, 1868], ref: "youthCensus2020" },
+  { year: 2025, men: [1813, 2015, 1794, 1707, 1833], women: [1764, 1654, 1562, 1400, 1588], ref: "youthCensus2025" },
+];
+const [census2015, census2020, census2025] = youthCensus;
+const youthSexes = [["men", "男性"], ["women", "女性"]];
+const cohortAges = ["15〜19歳", "20〜24歳", "25〜29歳", "30〜34歳", "35〜39歳"];
+const cohortLabels = cohortAges.slice(1).map((age, index) => cohortAges[index] + " → " + age);
+const cohortDatasets = [[census2015, census2020], [census2020, census2025]].map(([before, after]) => ({
+  id: "youth-cohort-" + after.year, group: "若者の定着", title: "同じ世代の5年後の人口増減（" + before.year + "〜" + after.year + "年）",
+  period: before.year + "年・" + after.year + "年の国勢調査",
+  unit: "人", kind: "bar", range: [-300, 100], step: 100, column: "年齢の変化",
+  labels: cohortLabels, axisLabels: cohortAges.slice(1).map((age) => age.replace("歳", "")),
+  series: youthSexes.map(([key, name]) => ({
+    name, values: after[key].slice(1).map((later, index) => later - before[key][index]),
+  })),
+  refs: [before.ref, after.ref],
+  note: "横軸は5年後の年齢（歳）。たとえば20〜24は、前回の15〜19歳との差です。人口の差には転入・転出や死亡、調査での把握の差が含まれます。",
+  callout: after.year === 2025 ? "20代後半に入る世代は男女とも250人以上減少" : "同じ年齢でも時期によって変化が異なる",
+  insight: "同じ出生世代に当たる年齢帯の人口を比較。転職や進学などの理由は、人口の増減からは特定できません。",
+  policy: "youth-retention",
+}));
+
+// 2020年20〜24歳、2025年25〜29歳。各年の配列は男性、女性の順。
+const youthPeerCohorts = [
+  ["犬山市", [census2020.men[1], census2020.women[1]], [census2025.men[2], census2025.women[2]]],
+  ["江南市", [2320, 2287], [2179, 2157]],
+  ["小牧市", [4600, 4016], [4622, 3764]],
+];
+const youthDatasets = [
+  {
+    id: "youth-population", group: "若者の定着", title: "20〜34歳の男女別人口",
+    period: "2015・2020・2025年の国勢調査", unit: "人", range: [4000, 6000], step: 500, column: "調査年",
+    labels: youthCensus.map(({ year }) => year),
+    series: youthSexes.map(([key, name]) => ({
+      name, values: youthCensus.map((item) => item[key].slice(1, 4).reduce((sum, count) => sum + count, 0)),
+    })),
+    refs: youthCensus.map(({ ref }) => ref),
+    note: "同じ年齢帯を各年で比較。縦軸は4,000人から表示。2020年・2025年は不詳補完値です。",
+    callout: "2025年の男女差は900人",
+    insight: "20〜34歳の男性は2015年の5,649人から2025年の5,516人、女性は4,934人から4,616人に減少しました。",
+    policy: "youth-retention",
+  },
+  ...cohortDatasets,
+  {
+    id: "youth-peer-cohort", group: "若者の定着", title: "20代後半に入る世代の近隣比較",
+    period: "2020年の20〜24歳と2025年の25〜29歳", unit: "％", digits: 1,
+    kind: "bar", range: [-16, 4], step: 4, column: "市",
+    labels: youthPeerCohorts.map(([name]) => name),
+    series: youthSexes.map(([, name], index) => ({
+      name, values: youthPeerCohorts.map(([, before, after]) => Number(((after[index] - before[index]) / before[index] * 100).toFixed(1))),
+    })),
+    refs: ["youthCensus2020", "youthCensus2025"],
+    note: "2020年の各性別・年齢帯の人口を分母とした増減率。国勢調査の不詳補完値を用い、小数第1位に丸めています。",
+    callout: "犬山市は男性12.3％減、女性14.0％減",
+    insight: "江南市は男性6.1％減・女性5.7％減、小牧市は男性0.5％増・女性6.3％減で、犬山市は両市より男女とも減少幅が大きくなっています。",
+    policy: "youth-retention",
+  },
+];
 
 const datasets = [
   {
@@ -108,6 +179,7 @@ const datasets = [
     refs: ["censusAge"], note: "年齢不詳を補完した集計。各区分の人口割合を小数第1位に丸めると、合計が100％と一致しないことがあります。",
     callout: "65歳以上は29.9％", insight: "年齢3区分では、0〜14歳が7,401人（10.6％）、65歳以上が20,881人。介護や通院の需要は、年齢だけでなく一人暮らしや交通手段にも左右されます。", policy: "care-policy"
   },
+  ...youthDatasets,
   {
     id: "districts", group: "人口・世帯", title: "市内5地区の人口", period: "2026年10月31日・住民基本台帳",
     unit: "人", axisUnit: "万人", factor: 10000, kind: "bar", range: [0, 35000], step: 10000, column: "地区",
@@ -244,6 +316,33 @@ const peers = [
 ];
 
 const policies = [
+  {
+    id: "youth-careers", topic: "youth", category: "仕事", title: "転職しても犬山で暮らせる仕事の選択肢を増やす",
+    evidence: "2020年国勢調査を使った市の分析では、犬山に住む就業者の最多産業は男性が製造業（7,023人）、女性が医療・福祉（2,934人）です。市と労働局はすでに就職相談や研修を支援しています。経験を積んだ後、希望の職種・給料・勤務時間で移れる職場が、通勤圏にどれだけあるかが次の論点です。",
+    action: "犬山・小牧・大口などの企業が参加し、品質保証、生産管理、調達、医療・福祉の運営や情報管理など、複数の職場で経験を生かせる職種の求人をまとめます。給与帯、勤務時間、担当業務をそろえて示し、共通する技能の研修を事業者と試します。",
+    trial: "市の産業部門と商工会議所、ハローワークが、まず数職種の公開求人を集計し、給与帯や時間帯で選択肢が細る職種を絞ります。既存の求人紹介や研修と組み合わせ、参加事業者の採用記録を集計します。",
+    measure: "条件が近い求人を出す事業者数、経験者採用数、採用後の継続率。年齢別の転出入は公的統計で別に追い、事業による効果と区別します。",
+    caveat: "産業別就業者数は居住者の集計で、市内の求人数や若者の希望職種とは集計対象が異なります。",
+    refs: ["employmentStrategy", "employmentAgreement", "migrationByAge"]
+  },
+  {
+    id: "youth-commuting", topic: "youth", category: "交通・子育て", title: "通勤・送迎が両立する時間帯を市境をまたいでつくる",
+    evidence: "2020年には犬山市に住む23,810人が市外へ通勤・通学し、うち小牧市への流入は4,370人でした。たとえば外で働く人が学童の迎えに間に合うかは、職場の終業時刻、帰りの乗継、施設の利用時間の組み合わせで決まります。",
+    action: "通勤・通学の流動が大きい小牧方面から、始業・終業時刻と公共交通の乗継、保育・学童の利用時間を突き合わせます。接続便の調整、企業送迎の共同利用、時差勤務のうち、制約を減らせる組み合わせを試します。",
+    trial: "市の交通・子育て部門、相手先自治体、交通事業者、参加企業が、時刻表、施設の利用時間、事業所の勤務時間帯から現状と改善後を比較します。",
+    measure: "自家用車なしで始業に間に合い、帰りに迎えまで済ませられる経路・時間帯の数、乗継待ち時間、試行便の利用件数と費用。",
+    caveat: "2020年の通勤・通学の人数は試行する方面を選ぶ材料です。実施の判断には現在のダイヤと施設の運用時間を使います。",
+    refs: ["commuting", "komakiCommuting", "transit", "children"]
+  },
+  {
+    id: "youth-rentals", topic: "youth", category: "住まい", title: "家を買う前から犬山で暮らし始められる賃貸を見つけやすくする",
+    evidence: "2023年の賃貸用の空き家は1,950戸で、うち1,930戸は長屋建・共同住宅などです。市の定住促進奨励金は居住誘導区域内で家を取得する子育て世帯が対象です。親元から独立する人や近隣から戻る人が借りやすい物件の立地、費用、間取りを確かめます。",
+    action: "既存の民間賃貸を対象に、不動産事業者と駅までの所要時間、月額家賃・駐車場代、初期費用、間取りをそろえて案内します。住み替えの相談先をまとめ、物件が見つかりにくい条件では、募集方法や既存物件の活用を事業者と検討します。",
+    trial: "犬山駅周辺など、通勤の選択肢がある地区から募集物件を集計します。賃料帯・間取り・駅からの距離別に、掲載、内見、申込み、成約の実績を事業者ごとに匿名集計します。",
+    measure: "条件別の募集戸数、内見から申込み・成約に進んだ割合、公開される年齢別の転入・転出の推移。",
+    caveat: "空き家数は標本調査による推計です。現在入居できる物件数や、希望する条件を満たす戸数は募集情報で確かめます。",
+    refs: ["housing", "housingSupport", "migrationByAge"]
+  },
   {
     id: "settlement", category: "人口・子育て", title: "子育て期に住み続けられる条件を整える",
     evidence: "市の総合戦略は、出生率の改善と若い世代の転出抑制・転入促進を掲げています。2025年国勢調査では2020年に比べ人口が4.3％減り、世帯数は29,453から30,021に増えました。",

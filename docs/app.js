@@ -13,6 +13,7 @@ const profile = inuyama ? { name: "犬山市", sources, datasets, peers, policie
 document.documentElement.dataset.town = townKey;
 
 const numberFormatters = new Map();
+const axisFormatter = new Intl.NumberFormat("ja-JP", { maximumFractionDigits: 2 });
 const datasetSelect = document.querySelector("#dataset-select");
 const chartContent = document.querySelector("#chart-content");
 const chartInsight = document.querySelector("#chart-insight");
@@ -44,16 +45,16 @@ function formatValue(value, dataset) {
   return value == null ? "—" : formatNumber(value, dataset.digits) + dataset.unit;
 }
 
-function sourceLink(id) {
-  const [, title, , url] = profile.sources[id];
-  const link = element("a", "", title);
+function sourceLink(id, includePublisher = false) {
+  const [, title, publisher, url] = profile.sources[id];
+  const link = element("a", "", includePublisher ? publisher + "｜" + title : title);
   link.href = url;
   return link;
 }
 
 function sourceLinks(ids) {
   const links = element("p", "source-links");
-  links.append(element("span", "", "出典"), ...ids.map(sourceLink));
+  links.append(element("span", "", "出典"), ...ids.map((id) => sourceLink(id, true)));
   return links;
 }
 
@@ -148,7 +149,7 @@ function showPlot(dataset, host, detail) {
     const tickValue = tick / (dataset.factor || 1);
     svg.append(
       svgNode("line", { x1: left, x2: right, y1: at, y2: at, stroke: tick === 0 ? "#657b9d" : "#d8e3f2" }),
-      svgNode("text", { x: left - 8, y: at + 4, "text-anchor": "end" }, formatNumber(tickValue, tickValue % 1 ? 1 : 0))
+      svgNode("text", { x: left - 8, y: at + 4, "text-anchor": "end" }, axisFormatter.format(tickValue))
     );
   }
   const labelSpacing = isBar ? slot : span / (dataset.labels.length - 1);

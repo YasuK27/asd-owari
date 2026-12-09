@@ -110,7 +110,7 @@ globalThis.townProfiles.nisshin = {
       callout: "2024年度に前年度比17.2％減", insight: "2024年度は219,019人。市は2025年10月に路線を見直しました。見直しの効果は、路線別・時間帯別の利用と、通院や通学のアクセスを合わせて評価できます。", policy: "access",
     },
     {
-      id: "childcare", group: "子育て・福祉", title: "保育園・幼稚園・認定こども園の園児数", period: "2019〜2025年・各年5月1日",
+      id: "childcare", group: "子育て・福祉", title: "保育園・幼稚園・幼保連携型認定こども園の園児数", period: "2019〜2025年・各年5月1日",
       unit: "人", range: [0, 2000], step: 500, column: "年",
       labels: [2019, 2020, 2021, 2022, 2023, 2024, 2025],
       series: [

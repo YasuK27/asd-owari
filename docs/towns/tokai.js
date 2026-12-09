@@ -20,7 +20,8 @@ globalThis.townProfiles.tokai = {
     fiscalAccounts: ["財政・公共施設", "一般会計決算額の推移", "東海市", "https://www.city.tokai.aichi.jp/shisei/1003714/1003715/1003724/1003729.html", "一般会計の歳入・歳出決算"],
     fiscalFiles: ["財政・公共施設", "財政状況資料集等", "東海市", "https://www.city.tokai.aichi.jp/shisei/1003714/1003733/1003737.html", "決算、財政指標の構造、基金残高の資料"],
     facilities: ["財政・公共施設", "公共施設等総合管理計画 2026年3月改訂", "東海市", "https://www.city.tokai.aichi.jp/shisei/1003503/1006692/1003570/1003572.html", "老朽化、維持更新、集約化と複合化"],
-    industry: ["産業・港湾", "東海市の統計 第5章 工業・表46～47（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r7_05.pdf", "2024年経済構造実態調査。2023年の製造品出荷額等の業種別・市別データ"],
+    industry: ["産業・港湾", "2023年実績の掲載表 愛知県内各市の工業（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r7_05.pdf#page=2", "東海市の統計・表47。2024年調査の市別データ"],
+    manufacturingSurvey2024: ["産業・港湾", "2024年経済構造実態調査 地域別統計表（e-Stat）", "総務省・経済産業省", "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040312314", "製造業事業所調査・市区町村別の原表。出荷額は2023年実績"],
     economy: ["産業・港湾", "2023年度 市町村民経済計算 地域別統計表（PDF）", "愛知県", "https://www.pref.aichi.jp/uploaded/attachment/605414.pdf#page=14", "市町村内総生産・一人当たり市町村民所得。東海市は知多ブロック"],
     port: ["産業・港湾", "名古屋港港湾脱炭素化推進計画", "名古屋港管理組合", "https://www.port-of-nagoya.jp/shokai/1004208/1003964.html", "2026年3月変更。臨海部を含む港湾の脱炭素化事業"],
     climate: ["環境・防災", "東海市地球温暖化対策実行計画 区域施策編", "東海市", "https://www.city.tokai.aichi.jp/shisei/1003503/1006689/1005587/1007578.html", "2050年カーボンニュートラルに向けた区域の対策"],
@@ -91,7 +92,7 @@ globalThis.townProfiles.tokai = {
       unit: "万円", axisUnit: "億円", factor: 10000, kind: "bar", range: [0, 250000000], step: 50000000, column: "自治体",
       labels: ["東海市", "大府市", "知多市", "常滑市", "半田市"],
       series: [{name: "製造品出荷額等", values: [205120637, 67096778, 116997562, 16100401, 133249894]}],
-      refs: ["industry", "port"], note: "市の統計・第5章表47。調査年の前年の実績。名目の製造品出荷額等で、市町村内総生産とは定義が異なります。",
+      refs: ["manufacturingSurvey2024", "industry"], note: "国の経済構造実態調査を転載した東海市の統計・表47から収録。出荷額は調査年の前年の実績で、名目額です。",
       callout: "東海市は約2.05兆円", insight: "東海市では経済構造実態調査の製造業事業所が250、従業者が17,342人。臨海のものづくりの競争力と、関連する雇用・技能を支える投資の両方が課題です。", policy: "industry-transition"
     },
     {

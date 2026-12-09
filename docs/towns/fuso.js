@@ -22,7 +22,8 @@ globalThis.townProfiles.fuso = {
     gifu2025: ["人口・世帯", "令和7年国勢調査 男女別人口 表1-1-1", "総務省統計局（e-Stat）", "https://www.e-stat.go.jp/dbview?sid=0004065881", "2025年国勢調査の市町村人口確定値"],
     gifu2020: ["人口・世帯", "令和2年国勢調査 岐阜県の結果（PDF）", "岐阜県", "https://www.pref.gifu.lg.jp/uploaded/attachment/347383.pdf#page=56", "2020年10月1日・各務原市の人口"],
     registry: ["人口・世帯", "扶桑町の人口の推移", "扶桑町", "https://www.town.fuso.lg.jp/chousei/1002199/1002226/1002299.html", "住民基本台帳の月末地区別人口と世帯数"],
-    vital: ["人口・世帯", "扶桑の統計 令和7年版 人口（PDF）", "扶桑町", "https://www.town.fuso.lg.jp/_res/projects/default_project/_page_/001/002/212/toukei7.pdf#page=8", "人口動態・人口異動の表。次ページに2015年と2020年の国勢調査"],
+    vital: ["人口・世帯", "扶桑の統計 令和7年版 人口動態の推移（PDF）", "扶桑町", "https://www.town.fuso.lg.jp/_res/projects/default_project/_page_/001/002/212/toukei7.pdf#page=8", "表2-2。2024年・2025年の出生児数と死亡者数"],
+    householdHistory: ["人口・世帯", "扶桑の統計 令和7年版 国勢調査（PDF）", "扶桑町", "https://www.town.fuso.lg.jp/_res/projects/default_project/_page_/001/002/212/toukei7.pdf#page=9", "表2-5。2015年・2020年の世帯数・人口"],
     statistics: ["総合", "扶桑の統計", "扶桑町", "https://www.town.fuso.lg.jp/chousei/1002199/1002212.html", "人口、事業所、農業、教育ほかの統計集"],
     plan: ["総合", "第5次扶桑町総合計画 後期基本計画", "扶桑町", "https://www.town.fuso.lg.jp/chousei/1002202/1002242/1003686.html", "2023〜2027年度。基本構想と各分野の施策"],
     implementation: ["総合", "第5次扶桑町総合計画 2026〜2027年度実施計画", "扶桑町", "https://www.town.fuso.lg.jp/chousei/1002202/1002242/1004564.html", "基本計画の具体的事業と実施期間"],
@@ -65,7 +66,7 @@ globalThis.townProfiles.fuso = {
       id: "households", group: "人口・世帯", title: "総世帯数の推移", period: "2015〜2025年・国勢調査",
       unit: "世帯", range: [12000, 15000], step: 1000, column: "調査年",
       labels: [2015, 2020, 2025], series: [{name: "総世帯数", values: [12679, 13494, 14322]}],
-      refs: ["vital", "censusTowns"], note: "各年10月1日。国勢調査の総世帯数。町の統計書では表2-5。縦軸は1万2千世帯から表示。",
+      refs: ["householdHistory", "censusTowns"], note: "各年10月1日。国勢調査の総世帯数。町の統計書では表2-5。縦軸は1万2千世帯から表示。",
       callout: "5年間で828世帯増", insight: "2020年から2025年に世帯数が6.1％増えました。人口の増減だけで住宅の需要や、生活に必要な支援を判断できません。", policy: "housing",
     },
     {

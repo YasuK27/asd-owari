@@ -25,7 +25,7 @@ const sources = {
   stats: ["総合", "犬山市の統計（令和7年度刊）", "犬山市", city + "/shisei/toukei/1001280.html", "人口、教育、福祉、環境、駅別乗降、観光、災害、財政など13分野。Excel"],
   openData: ["総合", "犬山市の統計 オープンデータ", "犬山市", city + "/shisei/toukei/1004741/1004701.html", "分野別の公開データ"],
   plan: ["総合", "第6次犬山市総合計画", "犬山市", city + "/shisei/keikaku/1005910/1008074/1009687/index.html", "2023年3月策定。基本構想・基本計画・土地利用"],
-  survey: ["総合", "総合計画改訂に向けた市民アンケート速報（PDF）", "犬山市", cityPdf + "001/013/191/1-1.pdf#page=3", "2026年公表。買い物、移動、医療、福祉、住環境に関する回答"],
+  survey: ["総合", "総合計画改訂に向けた市民アンケート速報（PDF）", "犬山市", cityPdf + "001/013/191/1-1.pdf#page=5", "2026年公表。指標32・35に買い物と公共交通の比較。調査概要は3ページ"],
   kpi: ["総合", "第6次総合計画 指標一覧（PDF）", "犬山市", cityPdf + "001/012/095/r7_shiryo1.pdf#page=2", "2024年度実績等と2026年目標。観光の指標はNo.27〜29"],
   draft: ["総合", "第6次総合計画 後期基本計画素案（PDF）", "犬山市", cityPdf + "001/013/191/3-3.pdf#page=19", "審議会資料。観光の課題・最新指標など"],
   finance: ["財政・公共施設", "財政状況資料集", "犬山市", city + "/shisei/1001281/1005028/1001287.html", "普通会計・全国共通様式の年度別Excel"],
@@ -40,13 +40,15 @@ const sources = {
   economy: ["観光・産業・農業", "愛知県市町村民経済計算", "愛知県", aichi + "/soshiki/toukei/shichosonminkeizai-1.html", "年度別の市町村内総生産・市町村民所得"],
   economyTable: ["観光・産業・農業", "2023年度 市町村民経済計算 概要（PDF）", "愛知県", aichi + "/uploaded/attachment/605414.pdf#page=14", "市町村別の名目総生産・市町村民所得"],
   business: ["観光・産業・農業", "2021年経済センサス 活動調査（PDF）", "愛知県", aichi + "/uploaded/attachment/473269.pdf#page=21", "市町村別事業所数。従業者数はPDFの23ページ"],
-  manufacturing2022: ["観光・産業・農業", "令和6年版統計資料 表47（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r6zentai_rev20250623.pdf#page=57", "2023年調査・2022年の製造品出荷額等"],
-  manufacturing2023: ["観光・産業・農業", "令和7年版統計資料 表47（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r7zentai.pdf#page=57", "2024年調査・2023年の製造品出荷額等"],
+  manufacturingSurvey2023: ["観光・産業・農業", "2023年経済構造実態調査 地域別統計表（e-Stat）", "総務省・経済産業省", "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040194121", "製造業事業所調査・市区町村別の原表。出荷額は2022年実績"],
+  manufacturingSurvey2024: ["観光・産業・農業", "2024年経済構造実態調査 地域別統計表（e-Stat）", "総務省・経済産業省", "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040312314", "製造業事業所調査・市区町村別の原表。出荷額は2023年実績"],
+  manufacturing2022: ["観光・産業・農業", "2022年実績の掲載表 愛知県内各市の工業（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r6_05.pdf#page=2", "東海市の統計・表47。犬山市の行を参照"],
+  manufacturing2023: ["観光・産業・農業", "2023年実績の掲載表 愛知県内各市の工業（PDF）", "東海市", "https://www.city.tokai.aichi.jp/_res/projects/default_project/_page_/001/004/124/r7_05.pdf#page=2", "東海市の統計・表47。犬山市の行を参照"],
   industryPlan: ["観光・産業・農業", "令和8年度施政方針", "犬山市", city + "/shisei/1009253/1009677/1012690.html", "中小企業の人手不足、DX、人材確保と定着"],
   employmentStrategy: ["観光・産業・農業", "総合戦略 犬山市の就業構造（PDF）", "犬山市", cityPdf + "001/011/692/sogosennryaku20252030.pdf#page=7", "2020年国勢調査を用いた男女別就業構造、近隣への人口移動"],
   employmentAgreement: ["観光・産業・農業", "2026年度 犬山市雇用対策協定に基づく事業計画（PDF）", "犬山市・愛知労働局", cityPdf + "001/007/491/r80729_keikaku.pdf", "求人・事業所情報の提供、就職相談、研修支援"],
   farm: ["観光・産業・農業", "2025年農林業センサス 確定値（PDF）", "愛知県", aichi + "/uploaded/attachment/625607.pdf#page=33", "表1 経営体数。PDF37ページに経営耕地、57ページに基幹的農業従事者"],
-  farm2020: ["観光・産業・農業", "市の統計 事業所・産業（PDF）", "碧南市", "https://www.city.hekinan.lg.jp/material/files/group/3/2026hekinantoukei18.pdf#page=3", "2020年農林業センサスの県内市町村別数値を収録"],
+  farm2020: ["観光・産業・農業", "2020年農林業センサス 愛知県の結果", "愛知県", aichi + "/soshiki/toukei/nourincensus2020kakuteiti.html", "県が掲載する確定値。統計表（Excel）に市区町村別の農業経営体数"],
   farmPlan: ["観光・産業・農業", "農業経営基盤強化の地域計画", "犬山市", city + "/jigyo/nouti/1011351.html", "担い手の減少、遊休農地、6地区の計画と目標地図"],
   housing: ["交通・住宅", "2026年3月 犬山市空家等対策計画（PDF）", "犬山市", cityPdf + "001/002/811/keikaku.pdf#page=14", "住宅・土地統計調査に基づく空き家数・率"],
   commuting: ["交通・住宅", "2020年国勢調査 市町村別の通勤・通学先（PDF）", "愛知県", aichi + "/uploaded/attachment/459439.pdf#page=11", "常住する市区町村を基準とした通勤・通学先の内訳"],
@@ -229,22 +231,22 @@ const datasets = [
     callout: "犬山市は約3,892億円", insight: "2023年度の犬山市の名目総生産は前年度比5.2％増。住民の手取りや生活費の変化を調べる際には別の指標を使います。", policy: "jobs"
   },
   {
-    id: "satisfaction", group: "交通・住宅", title: "買い物・公共交通の便利さを感じる割合", period: "2021・2026年 市民アンケート",
-    unit: "％", range: [0, 50], step: 10, digits: 1, kind: "bar", column: "調査年", labels: [2021, 2026],
+    id: "satisfaction", group: "交通・住宅", title: "買い物・公共交通の便利さを感じる割合", period: "2021・2024・2026年 市民アンケート",
+    unit: "％", range: [0, 50], step: 10, digits: 1, kind: "bar", column: "調査年", labels: [2021, 2024, 2026],
     series: [
-      {name: "買い物が便利", values: [28.3, 33.4]},
-      {name: "公共交通が便利", values: [34.7, 40.0]},
+      {name: "買い物が便利", values: [28.3, 33.2, 33.4]},
+      {name: "公共交通が便利", values: [34.7, 37.8, 40.0]},
     ],
-    refs: ["survey"], note: "2026年の資料は速報。市内の18歳以上3,000人を無作為抽出し、1,658人が回答（55.3％）。回答者の年齢構成に留意。",
-    callout: "公共交通の便利さは40.0％", insight: "肯定的な回答の割合は前回調査より上がりました。住み続けたくない理由には、買い物・外食、公共交通、医療の不便さが挙がっています。", policy: "mobility"
+    refs: ["survey", "kpi"], note: "「そう思う」「ややそう思う」の合計。2024年は市の指標一覧、2021・2026年は市民アンケートの概略版を参照。2026年は速報です。",
+    callout: "公共交通の便利さは40.0％", insight: "2024年から2026年に、買い物に肯定的な回答は33.2％から33.4％、公共交通は37.8％から40.0％になりました。回答者の構成も割合に影響します。", policy: "mobility"
   },
   {
-    id: "manufacturing", group: "観光・産業・農業", title: "製造品出荷額等", period: "2022・2023年実績",
+    id: "manufacturing", group: "観光・産業・農業", title: "犬山市の製造品出荷額等", period: "2022・2023年実績",
     unit: "万円", axisUnit: "億円", factor: 10000, range: [0, 70000000], step: 20000000, kind: "bar", column: "出荷年",
     labels: [2022, 2023],
     series: [{name: "犬山市", values: [59204908, 60147081]}],
-    refs: ["manufacturing2022", "manufacturing2023", "business"], note: "経済構造実態調査の製造業事業所調査を東海市の統計資料表47から収録。出荷額の対象年は調査年の前年。金額は名目。",
-    callout: "製造業の従業者は12,537人", insight: "2024年調査で製造業の事業所は237、従業者は12,537人。市は中小企業の人手不足への対応として人材確保・定着やDXを施政方針に掲げています。", policy: "jobs"
+    refs: ["manufacturingSurvey2023", "manufacturingSurvey2024", "manufacturing2022", "manufacturing2023"], note: "国の経済構造実態調査を転載した東海市の統計・表47から、犬山市の行を収録。横軸は出荷の実績年で、調査年の前年です。金額は名目。",
+    callout: "製造業の従業者は12,537人", insight: "2023年の製造品出荷額等は約6,015億円。2024年調査の掲載表では、製造業の事業所は237、従業者は12,537人です。", policy: "jobs"
   },
   {
     id: "farm", group: "観光・産業・農業", title: "農業経営体数", period: "2020年・2025年 農林業センサス",

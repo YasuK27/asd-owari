@@ -365,6 +365,11 @@ function initializePeers() {
 function renderPolicyCard(policy, headingLevel = 3) {
   const card = element("article", "policy-card panel");
   card.id = policy.id;
+  for (const id of policy.aliases ?? []) {
+    const anchor = element("div", "policy-anchor");
+    anchor.id = id;
+    card.append(anchor);
+  }
   const heading = element("h" + headingLevel, "policy-card-title", policy.title);
   const subheading = "h" + (headingLevel + 1);
   heading.id = policy.id + "-title";
@@ -380,33 +385,49 @@ function renderPolicyCard(policy, headingLevel = 3) {
     element("p", "", policy.caveat)
   );
   details.append(element("summary", "", "試行方法と検証指標"), extra);
+  if (policy.category) card.append(element("span", "policy-tag", policy.category));
   card.append(
-    element("span", "policy-tag", policy.category),
     heading,
     element(subheading, "policy-card-label", "公的資料から見える課題"),
     element("p", "", policy.evidence),
-    element(subheading, "policy-card-label", "政策案"),
-    element("p", "", policy.action),
-    details,
-    sourceLinks(policy.refs)
+    element(subheading, "policy-card-label", policy.topic === "major" ? "解決策" : "政策案"),
+    element("p", "", policy.action)
   );
+  if (policy.rationale) {
+    card.append(element(subheading, "policy-card-label", "経済学から見た狙い"), element("p", "", policy.rationale));
+  }
+  if (policy.precedent) {
+    card.append(element(subheading, "policy-card-label", "先行事例"), element("p", "", policy.precedent));
+  }
+  card.append(details, sourceLinks(policy.refs));
   return card;
 }
 
 function renderPolicies() {
-  const regularPolicies = profile.policies.filter((policy) => policy.topic !== "youth");
-  document.querySelector("#policy-content").replaceChildren(...regularPolicies.map((policy) => renderPolicyCard(policy)));
+  const regularPolicies = profile.policies.filter((policy) => policy.topic !== "major");
+  document.querySelector("#policy-content").replaceChildren(...regularPolicies.map((policy) => renderPolicyCard(policy, inuyama ? 4 : 3)));
   if (!inuyama) return;
 
-  const study = document.querySelector("#youth-retention");
-  study.hidden = false;
+  const majorPolicies = profile.policies.filter((policy) => policy.topic === "major");
+  document.querySelector("#major-issue-links").replaceChildren(...majorPolicies.map(({ id, title }) => {
+    const link = element("a", "", title);
+    link.href = "#" + id;
+    const item = element("li");
+    item.append(link);
+    return item;
+  }));
+  document.querySelector("#major-issue-content").replaceChildren(...majorPolicies.map((policy) => renderPolicyCard(policy, 4)));
+  document.querySelector("#major-issues").hidden = false;
   document.querySelector("#other-policy-title").hidden = false;
+  document.querySelector("#policy-notice").hidden = true;
+
+  const study = document.querySelector("#youth-retention");
+  document.querySelector("#youth-rentals").append(study);
+  study.hidden = false;
   study.querySelectorAll("[data-study-chart]").forEach((host) => {
     const dataset = profile.datasets.find(({ id }) => id === host.dataset.studyChart);
-    mountDatasetChart(dataset, host, "study-" + dataset.id + "-title", "h4");
+    mountDatasetChart(dataset, host, "study-" + dataset.id + "-title", "h5");
   });
-  const youthPolicies = profile.policies.filter((policy) => policy.topic === "youth");
-  document.querySelector("#youth-policy-content").replaceChildren(...youthPolicies.map((policy) => renderPolicyCard(policy, 5)));
 }
 
 function initializeSources() {

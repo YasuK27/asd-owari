@@ -204,19 +204,22 @@ td.numeric, th.numeric { text-align: right; }
 .peer-home .rate-bar { background: var(--key); }
 .notice { margin-bottom: 1rem; padding: .8rem 1rem; border-left: 4px solid var(--key); border-radius: 0 .35rem .35rem 0; background: var(--key-tint); }
 .notice p { margin-top: .2rem; }
-.youth-study { margin-bottom: 2rem; }
-.youth-heading { margin-bottom: 1rem; padding: 1rem 1.25rem; border-left: .25rem solid var(--key); background: var(--key-tint); }
-.youth-heading h3 { color: var(--navy); font-size: clamp(1.35rem, 3vw, 1.85rem); }
-.youth-heading p { margin: .45rem 0; }
+.major-issues { margin-bottom: 2rem; }
+.major-issues > h3 { color: var(--navy); font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.major-issues > p { margin-top: .4rem; }
+.major-issue-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem 1.75rem; margin: .8rem 0 1rem; padding: .45rem .9rem .45rem 2rem; border-radius: .44rem; background: var(--key-tint); }
+.major-issue-links a { display: inline-block; padding-block: .35rem; font-weight: 700; }
+.major-issue-content { display: grid; gap: 1rem; }
+.major-issue-content > .policy-card { border-inline-start: .25rem solid var(--key); }
+.major-issue-content .policy-card-title { font-size: clamp(1.2rem, 2vw, 1.45rem); }
+.policy-anchor { scroll-margin-top: 1rem; }
 .youth-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .youth-chart { padding: clamp(.9rem, 2.2vw, 1.4rem); }
-.youth-chart h4 { margin: 0 0 .25rem; line-height: 1.35; }
+.youth-chart h5 { margin: 0 0 .25rem; line-height: 1.35; }
 .chart-reading { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .9375rem; }
-.youth-context h4, .youth-proposals > h4, .other-policy-title { color: var(--navy); font-size: 1.25rem; }
+.youth-context h5, .other-policy-title { color: var(--navy); font-size: 1.25rem; }
 .youth-context p { margin-top: .7rem; }
 .youth-context > a { display: inline-block; margin-top: .75rem; }
-.youth-proposals > h4 { margin: 1.5rem 0 .35rem; }
-.youth-proposals .policy-grid { margin-top: .9rem; }
 .other-policy-title { margin-bottom: .65rem; }
 .policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
 .policy-card { padding: 1.2rem; }
@@ -319,7 +322,8 @@ body:has(#town-drawer[open]) { overflow: hidden; }
   .band { padding-block: 2rem; }
   .chart-controls { align-items: stretch; flex-direction: column; }
   .mobile-table-note { display: block; }
-  .sources-panel form, .policy-grid, .youth-charts { grid-template-columns: minmax(0,1fr); }
+  .sources-panel form, .policy-grid, .youth-charts, .major-issue-links { grid-template-columns: minmax(0,1fr); }
+  .major-issue-content > .policy-card, .youth-chart { padding: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

@@ -218,7 +218,9 @@ function showPlot(dataset, host, detail) {
       svgNode("text", { class: "value-label", x: labelX + labelWidth / 2, y: labelY + 15, "text-anchor": "middle", "aria-hidden": "true" }, text)
     );
   }
-  if (isBar && dataset.series.length === 1 && dataset.labels.length <= 5) {
+  const showBarValues = isBar && dataset.series.length === 1 && dataset.labels.length <= 5 &&
+    firstSeries.values.every((value) => formatNumber(value, dataset.digits).length * 8 + 4 <= slot);
+  if (showBarValues) {
     firstSeries.values.forEach((value, index) => {
       svg.append(svgNode("text", {
         class: "value-label", x: x(index), y: y(value) - 6, "text-anchor": "middle", "aria-hidden": "true",
@@ -228,6 +230,26 @@ function showPlot(dataset, host, detail) {
   host.replaceChildren(svg);
 }
 
+function renderPercentBars(dataset, plot) {
+  const list = element("ul", "percent-bars");
+  dataset.labels.forEach((label, index) => {
+    const item = element("li", "", label);
+    dataset.series.forEach((series, position) => {
+      const row = element("div", "percent-row");
+      const track = element("span", "percent-track");
+      const bar = element("span");
+      bar.style.width = series.values[index] + "%";
+      bar.style.backgroundColor = seriesColors[position];
+      track.setAttribute("aria-hidden", "true");
+      track.append(bar);
+      row.append(element("span", "sr-only", series.name), track, element("strong", "", formatValue(series.values[index], dataset)));
+      item.append(row);
+    });
+    list.append(item);
+  });
+  plot.replaceChildren(list);
+}
+
 function mountDatasetChart(dataset, content, titleId, headingTag = "h3") {
   const title = element(headingTag, "chart-title", dataset.title);
   title.id = titleId;
@@ -235,12 +257,14 @@ function mountDatasetChart(dataset, content, titleId, headingTag = "h3") {
   const legend = element("ul", "legend");
   dataset.series.forEach((series, index) => {
     const item = element("li");
-    const marker = element("span", dataset.kind === "bar" ? "legend-dot" : "legend-symbol");
+    const marker = element("span", dataset.kind === "bar" || dataset.kind === "percentBars" ? "legend-dot" : "legend-symbol");
     marker.style.setProperty("--series", seriesColors[index]);
     const pattern = linePattern(dataset, index);
-    if (dataset.kind !== "bar" && pattern !== "none") marker.style.borderTopStyle = pattern.startsWith("2") ? "dotted" : "dashed";
+    if (!dataset.kind && pattern !== "none") marker.style.borderTopStyle = pattern.startsWith("2") ? "dotted" : "dashed";
     marker.setAttribute("aria-hidden", "true");
-    const position = dataset.kind === "bar" && dataset.series.length === 2 ? ["（左）", "（右）"][index] : "";
+    let position = "";
+    if (dataset.series.length === 2 && dataset.kind === "bar") position = ["（左）", "（右）"][index];
+    if (dataset.series.length === 2 && dataset.kind === "percentBars") position = ["（上）", "（下）"][index];
     item.append(marker, series.name + position);
     legend.append(item);
   });
@@ -262,6 +286,12 @@ function mountDatasetChart(dataset, content, titleId, headingTag = "h3") {
   const tools = element("div", "chart-tools");
   tools.append(details, csvButton);
   content.replaceChildren(title, period, legend, plot, highlight, note, sourceLinks(dataset.refs), tools);
+  if (dataset.kind === "percentBars") {
+    legend.hidden = dataset.series.length === 1;
+    highlight.hidden = true;
+    renderPercentBars(dataset, plot);
+    return;
+  }
   showPlot(dataset, plot, highlight);
   const observer = new ResizeObserver((entries) => {
     if (!entries[0].contentRect.width) return;
@@ -278,7 +308,15 @@ function renderDataset(dataset) {
   chartObserver?.disconnect();
   chartObserver = mountDatasetChart(dataset, chartContent, "chart-title");
   chartInsight.replaceChildren(element("p", "insight-value", dataset.callout), element("p", "", dataset.insight));
-  document.querySelector("#insight-link").href = "#" + dataset.policy;
+  const link = document.querySelector("#insight-link");
+  link.href = "#" + dataset.policy;
+  if (inuyama) {
+    link.textContent = profile.policies.find((policy) => policy.id === dataset.policy || policy.aliases?.includes(dataset.policy))?.title ?? "関連する課題と政策案";
+    for (const shortcut of document.querySelectorAll("#inuyama-topic-nav [data-dataset]")) {
+      if (shortcut.dataset.dataset === dataset.id) shortcut.setAttribute("aria-current", "true");
+      else shortcut.removeAttribute("aria-current");
+    }
+  }
 }
 
 function initializeDatasets() {
@@ -299,11 +337,35 @@ function initializeDatasets() {
       chartStatus.textContent = dataset.title + "を表示しました。";
     }
   };
-  datasetSelect.addEventListener("change", () => selectDataset(datasetSelect.value));
+  datasetSelect.addEventListener("change", () => {
+    selectDataset(datasetSelect.value);
+    if (inuyama) {
+      history.replaceState(null, "", "#indicator-" + selectedDataset.id);
+      updateCurrentNavigation();
+    }
+  });
   document.querySelectorAll("[data-dataset]").forEach((link) => {
-    link.addEventListener("click", () => selectDataset(link.dataset.dataset));
+    if (inuyama) link.href = "#indicator-" + link.dataset.dataset;
+    else link.addEventListener("click", () => selectDataset(link.dataset.dataset));
   });
   renderDataset(selectedDataset);
+  if (!inuyama) return;
+  const openIndicator = () => {
+    if (!location.hash.startsWith("#indicator-")) return;
+    const id = location.hash.slice("#indicator-".length);
+    if (!profile.datasets.some((item) => item.id === id)) return;
+    selectDataset(id);
+    const section = document.querySelector("#statistics");
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView();
+  };
+  window.addEventListener("hashchange", openIndicator);
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-dataset]");
+    if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) openIndicator();
+  });
+  openIndicator();
 }
 
 const peerContent = document.querySelector("#peer-content");
@@ -376,31 +438,91 @@ function renderPolicyCard(policy, headingLevel = 3) {
   card.setAttribute("aria-labelledby", heading.id);
   const details = element("details", "disclosure");
   const extra = element("div");
-  extra.append(
-    element(subheading, "policy-card-label", "試行の進め方"),
-    element("p", "", policy.trial),
-    element(subheading, "policy-card-label", "効果を測る指標"),
-    element("p", "", policy.measure),
-    element(subheading, "policy-card-label", "検証時の留意点"),
-    element("p", "", policy.caveat)
-  );
-  details.append(element("summary", "", "試行方法と検証指標"), extra);
+  const major = inuyama && policy.topic === "major";
+  const summary = major ? "提案の狙い・先行事例・効果の測り方" : "試行方法と検証指標";
+  details.append(element("summary", "", summary), extra);
   if (policy.category) card.append(element("span", "policy-tag", policy.category));
-  card.append(
-    heading,
-    element(subheading, "policy-card-label", "公的資料から見える課題"),
-    element("p", "", policy.evidence),
-    element(subheading, "policy-card-label", policy.topic === "major" ? "解決策" : "政策案"),
-    element("p", "", policy.action)
+  card.append(heading);
+  if (major) {
+    const columns = element("div", "policy-columns");
+    const findings = element("div", "policy-findings");
+    const related = element("div", "topic-links");
+    for (const id of policy.charts) {
+      const dataset = datasets.find((item) => item.id === id);
+      const link = element("a", "", dataset.title);
+      link.dataset.dataset = id;
+      link.href = "#statistics";
+      related.append(link);
+    }
+    findings.append(
+      element("p", "policy-kicker", "公表資料から見える問題"),
+      element(subheading, "policy-headline", policy.problem),
+      element("p", "", policy.evidence), element("p", "", policy.context), related
+    );
+    const proposal = element("div", "policy-proposal");
+    proposal.append(
+      element("p", "policy-kicker", "このサイトの提案"),
+      element(subheading, "policy-headline", policy.proposal),
+      element("p", "", policy.action),
+      element(subheading, "policy-card-label", "検証したい仮説"), element("p", "", policy.hypothesis),
+      element(subheading, "policy-card-label", "試行の進め方"), element("p", "", policy.trial)
+    );
+    columns.append(findings, proposal);
+    card.append(columns);
+    extra.append(
+      element(subheading, "policy-card-label", "提案の狙い"), element("p", "", policy.rationale),
+      element(subheading, "policy-card-label", "先行事例"), element("p", "", policy.precedent)
+    );
+  } else {
+    extra.append(element(subheading, "policy-card-label", "試行の進め方"), element("p", "", policy.trial));
+    card.append(
+      element(subheading, "policy-card-label", "公的資料から見える課題"), element("p", "", policy.evidence),
+      element(subheading, "policy-card-label", "政策案"), element("p", "", policy.action)
+    );
+    if (policy.rationale) {
+      card.append(element(subheading, "policy-card-label", "経済学から見た狙い"), element("p", "", policy.rationale));
+    }
+    if (policy.precedent) {
+      card.append(element(subheading, "policy-card-label", "先行事例"), element("p", "", policy.precedent));
+    }
+  }
+  extra.append(
+    element(subheading, "policy-card-label", "効果を測る指標"), element("p", "", policy.measure),
+    element(subheading, "policy-card-label", "検証時の留意点"), element("p", "", policy.caveat)
   );
-  if (policy.rationale) {
-    card.append(element(subheading, "policy-card-label", "経済学から見た狙い"), element("p", "", policy.rationale));
-  }
-  if (policy.precedent) {
-    card.append(element(subheading, "policy-card-label", "先行事例"), element("p", "", policy.precedent));
-  }
   card.append(details, sourceLinks(policy.refs));
   return card;
+}
+
+function initializePickupCheck() {
+  const check = document.querySelector("#pickup-check");
+  document.querySelector("#youth-commuting").append(check);
+  check.hidden = false;
+  const form = document.querySelector("#pickup-form");
+  const result = document.querySelector("#pickup-result");
+  const { departure, deadline, travel, delay } = form.elements;
+  function marginText(minutes) {
+    if (minutes === 0) return "期限ちょうど";
+    return minutes > 0 ? minutes + "分の余裕" : Math.abs(minutes) + "分超過";
+  }
+  function calculate() {
+    if (!form.checkValidity()) {
+      result.value = "時刻と、0〜1,440分の整数を入力してください。";
+      return;
+    }
+    const available = (deadline.valueAsNumber - departure.valueAsNumber) / 60000;
+    if (available < 0) {
+      result.value = "お迎えの期限は職場を出る時刻以降に設定してください。";
+      return;
+    }
+    const normal = available - travel.valueAsNumber;
+    const delayed = normal - delay.valueAsNumber;
+    result.value = "通常は" + marginText(normal) + "。乗り遅れた場合は" + marginText(delayed) + "。";
+  }
+  form.addEventListener("input", calculate);
+  form.addEventListener("reset", () => setTimeout(calculate, 0));
+  form.addEventListener("submit", (event) => event.preventDefault());
+  calculate();
 }
 
 function renderPolicies() {
@@ -420,6 +542,7 @@ function renderPolicies() {
   document.querySelector("#major-issues").hidden = false;
   document.querySelector("#other-policy-title").hidden = false;
   document.querySelector("#policy-notice").hidden = true;
+  initializePickupCheck();
 
   const study = document.querySelector("#youth-retention");
   document.querySelector("#youth-rentals").append(study);
@@ -437,57 +560,75 @@ function initializeSources() {
   const status = document.querySelector("#source-status");
   const list = document.querySelector("#source-list");
   const entries = Object.entries(profile.sources);
+  const more = element("button", "button download", "続きを表示");
+  more.type = "button";
+  more.setAttribute("aria-controls", list.id);
+  more.hidden = true;
+  list.after(more);
+  const pageSize = inuyama ? 10 : entries.length;
+  let visible = pageSize;
   const normalize = (value) => value.normalize("NFKC").toLocaleLowerCase("ja-JP");
   for (const group of new Set(entries.map(([, [category]]) => category))) {
     const option = element("option", "", group);
     option.value = group;
     filter.append(option);
   }
-  function renderSources() {
+  function renderSources(append = false) {
+    if (!append) visible = pageSize;
     const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
     const matches = entries.filter(([, [category, title, publisher, , description]]) => {
       const haystack = normalize([category, title, publisher, description].join(" "));
       return (!filter.value || category === filter.value) && words.every((word) => haystack.includes(word));
     });
-    const items = matches.map(([id, [category, , publisher, , description]]) => {
+    const start = append ? list.childElementCount : 0;
+    const items = matches.slice(start, visible).map(([id, [category, , publisher, , description]]) => {
       const item = element("li");
       item.append(sourceLink(id), element("p", "resource-meta", publisher + " · " + category + " · " + description));
       return item;
     });
-    list.replaceChildren(...items);
-    status.textContent = matches.length ? matches.length + "件の資料" : "条件に一致する資料がありません。";
+    if (!append) list.replaceChildren();
+    list.append(...items);
+    more.hidden = matches.length <= visible;
+    more.textContent = "次の" + Math.min(pageSize, Math.max(0, matches.length - visible)) + "件を表示";
+    status.textContent = matches.length ? matches.length + "件の資料" + (inuyama ? "（" + list.childElementCount + "件表示）" : "") : "条件に一致する資料がありません。";
+    if (append) items[0]?.querySelector("a").focus();
   }
-  search.addEventListener("input", renderSources);
-  filter.addEventListener("change", renderSources);
+  more.addEventListener("click", () => {
+    visible += pageSize;
+    renderSources(true);
+  });
+  search.addEventListener("input", () => renderSources());
+  filter.addEventListener("change", () => renderSources());
   form.addEventListener("submit", (event) => { event.preventDefault(); renderSources(); });
   renderSources();
+}
+
+function updateCurrentNavigation() {
+  const links = [...document.querySelectorAll("#site-nav a")];
+  const hash = location.hash.startsWith("#indicator-") ? "#statistics" : location.hash || "#top";
+  const section = document.getElementById(hash.slice(1))?.closest(".section");
+  const current = links.find((link) => link.hash === hash)
+    || links.find((link) => link.hash === "#" + section?.id)
+    || links[0];
+  for (const link of links) {
+    if (link === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
 }
 
 function initializeNavigation() {
   const menu = document.querySelector(".menu-button");
   const nav = document.querySelector("#site-nav");
   const mobile = matchMedia("(max-width: 53rem)");
-  const links = [...nav.querySelectorAll("a")];
   const toggle = (expanded) => {
     menu.setAttribute("aria-expanded", String(expanded));
     nav.hidden = mobile.matches && !expanded;
-  };
-  const updateCurrent = () => {
-    const hash = location.hash || "#top";
-    const section = document.getElementById(hash.slice(1))?.closest(".section");
-    const current = links.find((link) => link.hash === hash)
-      || links.find((link) => link.hash === "#" + section?.id)
-      || links[0];
-    for (const link of links) {
-      if (link === current) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
   };
   menu.hidden = false;
   toggle(false);
   menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
   mobile.addEventListener("change", () => toggle(false));
-  window.addEventListener("hashchange", updateCurrent);
+  window.addEventListener("hashchange", updateCurrentNavigation);
   nav.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (!mobile.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -504,23 +645,43 @@ function initializeNavigation() {
       menu.focus();
     }
   });
-  updateCurrent();
+  updateCurrentNavigation();
 }
 
 function initializeProfile() {
   const heroVisual = document.querySelector("#hero-visual");
   if (inuyama) {
     heroVisual.append(document.querySelector("#inuyama-photo").content.cloneNode(true));
+    document.querySelector("#population-basis").hidden = false;
+    document.querySelectorAll("[data-topic-sources]").forEach((placeholder) => {
+      placeholder.replaceWith(sourceLinks(placeholder.dataset.topicSources.split(" ")));
+    });
+    document.querySelector("#inuyama-topics").hidden = false;
+    document.querySelector("#policy .section-heading p").textContent = "公表資料で確認できる事実と、それをもとにこのサイトが考えた仮説・政策案を掲載します。";
+    document.querySelector("#inuyama-topic-nav").hidden = false;
     const photo = heroVisual.querySelector("img");
     const showFallback = () => {
-      photo.classList.add("failed");
-      heroVisual.querySelector("figcaption").hidden = true;
+      const population = datasets.find(({ id }) => id === "population");
+      const summary = element("div", "hero-snapshot");
+      const list = element("dl", "snapshot-list");
+      for (const year of [2010, 2020, 2025]) {
+        const row = element("div");
+        const value = population.series[0].values[population.labels.indexOf(year)];
+        row.append(element("dt", "", year + "年"), element("dd", "", formatNumber(value) + "人"));
+        list.append(row);
+      }
+      const link = element("a", "", "人口推移と出典を見る");
+      link.dataset.dataset = "population";
+      link.href = "#indicator-population";
+      summary.append(element("h2", "", "国勢調査で見る犬山市の人口"), list, link);
+      heroVisual.replaceChildren(summary);
     };
     photo.addEventListener("error", showFallback);
     if (photo.complete && !photo.naturalWidth) showFallback();
     return;
   }
   const title = profile.name + "のこれから";
+  document.querySelector("#policy-jump").textContent = "課題と政策案を読む";
   document.title = title;
   document.querySelector('meta[name="description"]').content = "公的統計と自治体の計画から" + profile.name + "の変化を読み解き、これからの暮らしを支える政策を考える調査サイト。";
   document.querySelector('meta[name="theme-color"]').content = primaryColor;
@@ -623,9 +784,9 @@ function initializeTownDrawer() {
 }
 
 initializeProfile();
-initializeDatasets();
 initializePeers();
 renderPolicies();
+initializeDatasets();
 initializeSources();
 initializeNavigation();
 initializeTownDrawer();

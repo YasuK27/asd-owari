@@ -41,17 +41,16 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-label">愛知県犬山市の調査サイト</p>
+          <p class="hero-label">愛知県犬山市　統計と政策研究</p>
           <h1 id="hero-title">犬山のこれから</h1>
-          <p class="hero-lead">人口が減るなかで、どう暮らしを支えていくか。<br class="desktop-break">公的な統計と計画から、犬山の課題と政策を考えます。</p>
+          <p class="hero-lead">就職しても、家族が増えても、犬山で暮らし続けられるか。<br class="desktop-break">住まい、通勤、日常の移動から考えます。</p>
           <div class="hero-actions">
             <a class="button primary" href="#statistics">統計データを見る</a>
-            <a class="button on-dark" href="#policy">課題と政策案を読む</a>
+            <a class="button on-dark" href="#policy" id="policy-jump">3つの課題と政策案</a>
           </div>
         </div>
         <div id="hero-visual"></div>
         <template id="inuyama-photo"><figure class="hero-image">
-          <div class="hero-landscape" aria-hidden="true"></div>
           <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Inuyama_Castle_and_mountains_beside_Kiso_river_from_Inuyama_Head_Works.jpg" alt="ライン大橋から望む犬山城と木曽川沿いの山々" width="1500" height="844" decoding="async" referrerpolicy="no-referrer">
           <figcaption><a href="https://commons.wikimedia.org/wiki/File:Inuyama_Castle_and_mountains_beside_Kiso_river_from_Inuyama_Head_Works.jpg">犬山城と木曽川　写真 KKPCW・CC BY-SA 4.0</a></figcaption>
         </figure></template>
@@ -66,10 +65,10 @@
           <a href="#statistics" data-dataset="population">人口の推移と出典</a>
         </article>
         <article class="metric">
-          <p class="metric-label"><span class="metric-icon age-icon" aria-hidden="true"></span>65歳以上の割合</p>
-          <p class="metric-value">29.9<span>％</span></p>
-          <p class="metric-context">2025年国勢調査 · 不詳補完値</p>
-          <a href="#statistics" data-dataset="age">年齢構成と出典</a>
+          <p class="metric-label"><span class="metric-icon age-icon" aria-hidden="true"></span>20代後半に入った世代</p>
+          <p class="metric-value">506<span>人減</span></p>
+          <p class="metric-context">2020年の20〜24歳と2025年の25〜29歳の差</p>
+          <a href="#statistics" data-dataset="youth-cohort-2025">男女別の増減と出典</a>
         </article>
         <article class="metric">
           <p class="metric-label"><span class="metric-icon finance-icon" aria-hidden="true"></span>経常収支比率</p>
@@ -78,11 +77,28 @@
           <a href="#statistics" data-dataset="finance">財政の推移と出典</a>
         </article>
       </section>
+      <aside id="population-basis" class="population-basis" aria-label="人口統計の基準日" hidden>
+        <p>愛知県の推計人口は<strong>69,811人</strong>（2026年11月1日）、市の住民基本台帳人口は<strong>70,871人</strong>（2026年10月31日）です。</p>
+        <details>
+          <summary>人口が資料によって違うのはなぜ？</summary>
+          <p>国勢調査はふだん住んでいる場所で数え、県はその結果に毎月の異動を反映して人口を推計します。住民基本台帳は住民登録に基づきます。長期の推移と近隣比較には国勢調査、市内5地区の比較には住民基本台帳を使います。</p>
+          <p data-topic-sources="census estimateNov districts"></p>
+        </details>
+      </aside>
       <section id="statistics" class="section" aria-labelledby="statistics-title">
         <div class="section-heading">
           <h2 id="statistics-title">データで見る犬山市</h2>
-          <p>テーマごとに、犬山市の長期的な変化と直近の動きを確認できます。</p>
+          <p>更新日 <time datetime="2026-12-12">2026年12月12日</time>　各指標に調査時点、数値表、CSV、原資料を掲載しています。</p>
         </div>
+        <nav id="inuyama-topic-nav" class="topic-links" aria-label="犬山市の主要テーマ" hidden>
+          <a href="#statistics" data-dataset="stay-intent">定住意向</a>
+          <a href="#statistics" data-dataset="leave-reasons">市外に移りたい理由</a>
+          <a href="#statistics" data-dataset="youth-peer-cohort">若者の定着</a>
+          <a href="#statistics" data-dataset="commuting-flow">通勤・通学</a>
+          <a href="#statistics" data-dataset="local-allocation-tax">地方交付税</a>
+          <a href="#digital-inuyama">デジタル化・DX</a>
+          <a href="#disaster-inuyama">防災・避難</a>
+        </nav>
         <div class="data-layout">
           <article class="chart-card panel" aria-labelledby="chart-title">
             <div class="chart-controls">
@@ -99,13 +115,47 @@
             <div class="insight-bottom"><a href="#policy" id="insight-link">関連する課題と政策案</a></div>
           </aside>
         </div>
+        <div id="inuyama-topics" class="policy-grid topic-briefs" hidden>
+          <section id="digital-inuyama" class="panel policy-card" aria-labelledby="digital-inuyama-title">
+            <h3 id="digital-inuyama-title" class="policy-card-title">デジタル化・DX</h3>
+            <p class="topic-finding">2025年12月の市の調査では、回答者の<strong>66.9％</strong>が電子申請サービスを知らず、利用経験がある人は<strong>7.2％</strong>でした。転入後の手続きを例に、案内から完了までを追います。</p>
+            <p data-topic-sources="dxSurvey"></p>
+            <h4 class="policy-card-label">市役所の手続き</h4>
+            <p>市のDX推進指針は2025〜2029年度が対象です。2025年3月に電子申請を「otetsuzuki」に統合し、住民票の写しの交付や上下水道の使用開始届などを受け付けています。マイナンバーカードを利用した証明書のコンビニ交付もあります。</p>
+            <p data-topic-sources="dxPlan dxApplication dxCertificates"></p>
+            <h4 class="policy-card-label">企業と地域での活用</h4>
+            <p>市は中小企業向けDXセミナーを開き、事業継続支援補助金をソフトウェアやクラウドの導入などに使えるようにしています。2026年度の補助金の相談受付は予算上限に達し終了しました。市のオープンデータでは、AEDの設置施設、避難所、子育て施設などのCSVが公開されています。</p>
+            <p data-topic-sources="dxBusiness dxBusinessGrant dxOpenData"></p>
+            <div class="topic-links">
+              <a href="#statistics" data-dataset="dx-awareness">電子申請の認知度をグラフで見る</a>
+              <a href="#digital-service">電子申請の課題と政策案</a>
+            </div>
+          </section>
+          <section id="disaster-inuyama" class="panel policy-card" aria-labelledby="disaster-inuyama-title">
+            <h3 id="disaster-inuyama-title" class="policy-card-title">防災・避難</h3>
+            <p class="topic-finding">あんしんメールは2025年度末に<strong>16,784人</strong>が登録。情報を受け取った人が実際に避難できるか、地区ごとに確かめる余地があります。</p>
+            <p data-topic-sources="disasterOutcomes"></p>
+            <h4 class="policy-card-label">災害の想定と避難先</h4>
+            <p>市は南海トラフ地震、木曽川や郷瀬川・新郷瀬川などの氾濫、内水浸水、土砂災害、入鹿池のハザードマップを公開しています。指定緊急避難場所は危険から逃れる場所、指定避難所は避難生活を送る場所です。対応する災害の種類や、災害時の開設状況は市の案内で確認できます。</p>
+            <p data-topic-sources="hazard disasterShelters disasterPlan"></p>
+            <h4 class="policy-card-label">情報の受け取りと地域の備え</h4>
+            <p>市はあんしんメールや公式LINEなどで情報を届けています。対象者向けのあんしん電話や、避難に支援が必要な人の個別避難計画の様式もあります。市の計画では、2022年3月時点の住宅耐震化率は推計86.4％、2024年度の自主防災組織設置率は87.4％です。</p>
+            <p data-topic-sources="disasterAlerts disasterEvacuation disasterResilience"></p>
+            <div class="topic-links">
+              <a href="#statistics" data-dataset="disaster-alerts">あんしんメール登録者数の推移を見る</a>
+              <a href="#statistics" data-dataset="disaster-organizations">自主防災組織の実績と目標を見る</a>
+              <a href="#statistics" data-dataset="disaster-seismic">住宅の耐震化率の推移を見る</a>
+              <a href="#disaster-readiness">避難の課題と政策案</a>
+            </div>
+          </section>
+        </div>
       </section>
     </div>
     <section id="comparison" class="section band" aria-labelledby="comparison-title">
       <div class="container">
         <div class="section-heading">
           <h2 id="comparison-title">近隣自治体との比較</h2>
-          <p id="comparison-description">犬山市と境を接する愛知・岐阜の8市町を、同じ国勢調査で比べます。</p>
+          <p id="comparison-description">犬山市と隣接する8市町を比べると、犬山市の人口減少率は多治見市に次いで大きくなりました。年齢別の違いは「若者の定着」のグラフで確認できます。</p>
         </div>
         <div class="panel comparison-panel">
           <div class="comparison-header">
@@ -140,9 +190,24 @@
         </div>
         <section id="major-issues" class="major-issues" aria-labelledby="youth-policy-title" hidden>
           <h3 id="youth-policy-title">大きな3つの課題と解決策</h3>
-          <p>このサイトの提案です。若い人の住まいの確保と広域通勤は、同じ駅周辺で試します。買い物・通院への移動手段は、次の公共施設更新の判断に組み込みます。</p>
+          <p>最初に提案するのは、<a href="#budget">楽田地区での買い物・通院の往復予約</a>です。市外に移りたい人が買い物や交通の不便さを多く挙げ、既存の交通を使って検証できるためです。住まいと通勤については、貸主や企業が参加できる条件を並行して調べます。</p>
           <ol id="major-issue-links" class="major-issue-links"></ol>
           <div id="major-issue-content" class="major-issue-content"></div>
+          <details id="pickup-check" class="disclosure" hidden>
+            <summary>終業時刻から、お迎えまでの余裕を試算する</summary>
+            <div>
+              <p>職場を出てから園・学童に着くまでの時間を、乗り換えや徒歩も含めて入力してください。初期値は仮の例です。</p>
+              <form id="pickup-form">
+                <label>職場を出る時刻<input name="departure" type="time" value="17:30" required></label>
+                <label>お迎えの期限<input name="deadline" type="time" value="18:30" required></label>
+                <label>通常の所要時間（分）<input name="travel" type="number" inputmode="numeric" min="0" max="1440" value="45" required></label>
+                <label>乗り遅れで増える時間（分）<input name="delay" type="number" inputmode="numeric" min="0" max="1440" value="20" required></label>
+                <output aria-live="polite" id="pickup-result"></output>
+                <button type="reset" class="button download">例の値に戻す</button>
+              </form>
+              <p class="figure-note">同じ日の時刻で計算します。学校・園の利用条件や交通機関の運行時刻は各施設・事業者で確認してください。</p>
+            </div>
+          </details>
         </section>
         <details id="youth-retention" class="disclosure" hidden>
           <summary>若い世代の人口推移・近隣比較を見る</summary>
@@ -167,7 +232,7 @@
             </div>
           </div>
         </details>
-        <h3 id="other-policy-title" class="other-policy-title" hidden>その他の課題</h3>
+        <h3 id="other-policy-title" class="other-policy-title" hidden>その他の課題と政策案</h3>
         <div class="notice" id="policy-notice">
           <strong>先に確かめたいこと</strong>
           <p>まず、バス再編後に通院・買い物の移動が改善したかを地区別に測ります。その結果と施設の更新費を使い、市内の施設配置や近隣市町との共同利用を検討します。以下はこのサイトの政策案です。</p>
@@ -177,7 +242,7 @@
       <section id="sources" class="section" aria-labelledby="sources-title">
         <div class="section-heading">
           <h2 id="sources-title">出典・資料</h2>
-          <p>市町・県・国の原資料を、分野や資料名から探せます。</p>
+          <p>分野の選択とキーワード検索を組み合わせて、市町・県・国の原資料を探せます。</p>
         </div>
         <div class="panel sources-panel">
           <form id="source-form" role="search" aria-label="出典・資料を検索">
